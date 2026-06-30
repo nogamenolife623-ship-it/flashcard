@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Flashcard Bahasa Jepang</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f4f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .card {
+      width: 320px;
+      height: 200px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 28px;
+      padding: 20px;
+      margin: 20px 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+    .reading {
+      font-size: 24px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      background: #2563eb;
+      color: #fff;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    button:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    button:disabled {
+      background: #9ca3af;
+      cursor: default;
+      transform: none;
+    }
+    .info {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Flashcard Kanji & Hiragana</h1>
+  <div class="info">
+    Klik kartu untuk flip (Kanji ⇄ Hiragana)
+  </div>
+
+  <div class="card" id="card"></div>
+
+  <div class="controls">
+    <button id="prevBtn">Prev</button>
+    <button id="flipBtn">Flip</button>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <div class="info" id="counter"></div>
+
+  <script>
+    const cards = [
+      { kanji: "特定技能", reading: "とくていぎのう" },
+      { kanji: "在留資格", reading: "ざいりゅうしかく" },
+      { kanji: "職長",     reading: "しょくちょう" },
+      { kanji: "成長",     reading: "せいちょう" },
+      { kanji: "必要",     reading: "ひつよう" },
+      { kanji: "説明",     reading: "せつめい" },
+      { kanji: "組織",     reading: "そしき" },
+      { kanji: "活躍",     reading: "かつやく" },
+      { kanji: "期待",     reading: "きたい" },
+      { kanji: "人材",     reading: "じんざい" },
+      { kanji: "意識",     reading: "いしき" },
+      { kanji: "関わる",   reading: "かかわる" },
+      { kanji: "仕事",     reading: "しごと" },
+      { kanji: "継続",     reading: "けいぞく" },
+      { kanji: "学習",     reading: "がくしゅう" },
+      { kanji: "資格",     reading: "しかく" },
+      { kanji: "配偶者",   reading: "はいぐうしゃ" },
+      { kanji: "子供",     reading: "こども" },
+      { kanji: "就労",     reading: "しゅうろう" },
+      { kanji: "在留期間", reading: "ざいりゅうきかん" },
+      { kanji: "永住権",   reading: "えいじゅうけん" },
+      { kanji: "手続き",   reading: "てつづき" },
+      { kanji: "複数",     reading: "ふくすう" },
+      { kanji: "要件",     reading: "ようけん" },
+      { kanji: "素行",     reading: "そこう" },
+      { kanji: "善良",     reading: "ぜんりょう" },
+      { kanji: "独立",     reading: "どくりつ" }
+    ];
+
+    let currentIndex = 0;
+    let showingKanji = true;
+
+    const cardEl = document.getElementById("card");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const flipBtn = document.getElementById("flipBtn");
+    const counterEl = document.getElementById("counter");
+
+    function updateCard() {
+      const item = cards[currentIndex];
+      cardEl.innerHTML = showingKanji
+        ? `<span>${item.kanji}</span>`
+        : `<span class="reading">${item.reading}</span>`;
+      counterEl.textContent = `Kartu ${currentIndex + 1} dari ${cards.length}`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === cards.length - 1;
+    }
+
+    cardEl.addEventListener("click", () => {
+      showingKanji = !showingKanji;
+      updateCard();
+    });
+
+    flipBtn.addEventListener("click", () => {
+      showingKanji = !showingKanji;
+      updateCard();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showingKanji = true;
+        updateCard();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < cards.length - 1) {
+        currentIndex++;
+        showingKanji = true;
+        updateCard();
+      }
+    });
+
+    // init
+    updateCard();
+  </script>
+</body>
+</html>
